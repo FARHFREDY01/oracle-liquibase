@@ -13,16 +13,20 @@ CREATE OR REPLACE PACKAGE BODY pkg_productos AS
     PROCEDURE listar_productos AS
     BEGIN
         FOR prod IN (SELECT nombre, precio, stock FROM productos) LOOP
-            DBMS_OUTPUT.PUT_LINE('Producto: ' || prod.nombre || ' Precio: ' || prod.precio);
+            DBMS_OUTPUT.PUT_LINE(
+                'Producto: ' || prod.nombre || 
+                ' - Precio: ' || prod.precio ||
+                ' - Stock: ' || prod.stock
+            );
         END LOOP;
-    END;
+    END listar_productos;
 
     FUNCTION total_stock RETURN NUMBER AS
         v_total NUMBER;
     BEGIN
         SELECT SUM(stock) INTO v_total FROM productos;
         RETURN v_total;
-    END;
+    END total_stock;
 
 END pkg_productos;
 /
