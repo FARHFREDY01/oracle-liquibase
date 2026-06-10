@@ -10,5 +10,6 @@
     <include file="changelog/changes/003-datos-iniciales.sql"/>
     <include file="changelog/changes/004-procedure-empleados.sql"/>
     <include file="changelog/changes/005-package-productos.sql"/>
+    <include file="changelog/changes/007-tag-v1.0.sql"/>
 
 </databaseChangeLog>
